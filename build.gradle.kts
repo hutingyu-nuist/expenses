@@ -1,4 +1,6 @@
 import io.gitlab.arturbosch.detekt.Detekt
+import org.gradle.testing.jacoco.tasks.JacocoCoverageVerification
+import org.gradle.testing.jacoco.tasks.JacocoReport
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
@@ -56,6 +58,32 @@ tasks.jacocoTestReport {
         html.required.set(true)
         csv.required.set(false)
     }
+}
+
+/*
+ * `MainKt` is excluded from coverage, and the reason is written here rather than
+ * left implicit: its only statement hands the argument array to Clikt, which
+ * calls `exitProcess` on a usage error. A test that covered it would have to
+ * terminate the test JVM to pass, so the line is covered by running the
+ * application, not by the suite. Everything it wires together is tested
+ * directly.
+ */
+val coverageExclusions = listOf("ie/setu/expenses/MainKt.class")
+
+tasks.withType<JacocoReport>().configureEach {
+    classDirectories.setFrom(
+        files(classDirectories.files.map { dir ->
+            fileTree(dir) { exclude(coverageExclusions) }
+        }),
+    )
+}
+
+tasks.withType<JacocoCoverageVerification>().configureEach {
+    classDirectories.setFrom(
+        files(classDirectories.files.map { dir ->
+            fileTree(dir) { exclude(coverageExclusions) }
+        }),
+    )
 }
 
 // The coverage gate is part of `check`, so a pull request that adds code without

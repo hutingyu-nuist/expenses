@@ -57,10 +57,23 @@ class ReportCommand : DataCommand("report", "Monthly totals and the per-category
         }
     }
 
+    /**
+     * A range with only one end given runs to the other end of what exists:
+     * `--from 2026-01` means "from January onwards", not "January only".
+     */
     private fun printRange(book: ExpenseBook) {
-        val from = fromText?.let(::parseMonthOrFail) ?: toText?.let(::parseMonthOrFail) ?: return
-        val to = toText?.let(::parseMonthOrFail) ?: from
-        val totals = book.monthlyTotals(from, to)
+        val everyMonth = book.monthlyTotals()
+        if (everyMonth.isEmpty()) {
+            echo("no expenses recorded")
+            return
+        }
+        val from = fromText?.let(::parseMonthOrFail) ?: everyMonth.firstKey()
+        val to = toText?.let(::parseMonthOrFail) ?: everyMonth.lastKey()
+        val totals: Map<YearMonth, Money> = if (from.isAfter(to)) {
+            emptyMap()
+        } else {
+            everyMonth.subMap(from, true, to, true)
+        }
         if (totals.isEmpty()) {
             echo("no expenses between $from and $to")
             return
