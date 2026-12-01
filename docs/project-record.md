@@ -66,11 +66,25 @@ dependency without buying a query I need" can be defended in the demonstration.
 
 - `./gradlew build` from a clean clone: wrapper downloads, dependencies
   resolve, 27 tests pass, coverage report generated, detekt clean.
+- First push to GitHub: the workflow failed. `gradlew` had been committed with
+  mode 100644. Git for Windows reports `core.filemode=false`, so `chmod +x` in a
+  checkout changes nothing and the executable bit never reached the repository;
+  the Linux runner then refuses to execute the script. Fixed with
+  `git update-index --chmod=+x gradlew`, re-pushed as `d048e37`, second run
+  green.
+- This is the practical content of the brief's "a build that reproduces
+  elsewhere": the local build was green on both commits, and only a different
+  operating system exposed the difference. The pipeline is what turns "it works
+  on my machine" into evidence.
 
 **Open / next**
 
 - The placeholder `Money` type exists only to give the build something real to
   compile, test and analyse. It is owned from week 4 onward.
+- Branch protection on `main` is being enabled after the first green run, so the
+  two bootstrap commits (`8c6ae52`, `d048e37`) landed directly on `main`. Every
+  change after this point arrives on a branch and through a pull request; the
+  protection rule is what makes that structural rather than a promise.
 
 ---
 
