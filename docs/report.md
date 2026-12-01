@@ -11,11 +11,11 @@
 
 ## 1. What was built
 
-An expense tracker that runs entirely from the command line. Three commands do
-the work: `add` records an expense against a category, `list` shows what has
-been recorded, and `report` shows a monthly total with the share taken by each
-category. A fourth command, `delete`, removes an expense by its identifier, and
-`version` prints the build that is running.
+An expense tracker that runs entirely from the command line. There are five
+commands: `add` records an expense against a category, `list` shows what has
+been recorded, `report` shows a monthly total with the share taken by each
+category, `delete` removes an expense by its identifier, and `version` prints
+the build that is running.
 
 The data lives in one JSON file, by default `~/.expenses/expenses.json`, and
 every command that touches data accepts `--data PATH` to point somewhere else,
@@ -64,6 +64,8 @@ reads as a sequence of decisions:
 | #5 | `feat/cli-commands` | The four commands and the `--data` override |
 | #6 | `docs/week4-record` | Project record, README, coverage gate |
 | #7 | `test/coverage-pass` | The tests that closed the coverage gap |
+| #8 | `docs/week6-report` | The report source, the demonstration script and the reflection |
+| #9 | `docs/report-header` | The report header set on separate lines |
 
 Each pull request states the problem, the approach, what was verified, and what
 was deliberately left out. None of them is a single commit that appears without
@@ -101,7 +103,7 @@ a file or a working directory.
 - `cli` translates arguments into domain calls and results into output.
   `DataCommand` declares `--data` once for all sub-commands.
 
-Two data structures are there because the problem needs them, not because a
+Three data structures are there because the problem needs them, not because a
 syllabus mentions them:
 
 | Structure | Used for | Without it |

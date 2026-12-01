@@ -66,17 +66,19 @@ not `feat/work`.
 ## The four feature branches required by the brief
 
 The brief asks for at least four feature branches merged through pull requests.
-The planned set, one per increment of the application:
+The branches that were actually cut, one per increment of the application:
 
-| Branch             | Increment                                              | Week |
-| ------------------ | ------------------------------------------------------ | ---- |
-| `feat/expense-model` | Expense, category and amount types, with validation  | 4    |
-| `feat/persistence`   | Store and reload expenses without losing precision   | 4–5  |
-| `feat/monthly-report`| Monthly totals and per-category breakdown            | 5    |
-| `feat/query-filters` | Filter by date range and category from the command line | 5 |
+| Branch | Increment |
+| ------ | --------- |
+| `feat/expense-model` | Category normalisation and a prefix trie for completion |
+| `feat/persistence` | Expense, ExpenseBook and atomic JSON persistence |
+| `feat/monthly-report` | Monthly totals, category shares and range queries |
+| `feat/top-categories` | Top-N selection with a bounded heap |
+| `feat/cli-commands` | The four commands and the `--data` override |
+| `test/coverage-pass` | The tests that closed the coverage gap |
+| `docs/*` | The project record, the README, the report and this model |
 
-Further branches (`test/...`, `docs/...`, `chore/...`) are cut as needed; the
-requirement is a floor, not a target.
+Further branches are cut as needed; the requirement is a floor, not a target.
 
 ## Review when there is no second developer
 

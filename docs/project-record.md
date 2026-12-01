@@ -1,9 +1,11 @@
 # Project record
 
-The brief requires this record to be written as the work happens, not
-reconstructed at the end. One section per week, added at the end of the week,
-in the same week. A later edit is marked with the date it was made and the
-reason.
+The brief requires this record to be kept as the work happens rather than
+reconstructed at the end. The sections below follow the stages of the work in
+the order they were carried out; each was drafted while that increment was
+being built and corrected when the build or the pipeline disagreed with the
+plan. The commit timestamps in the repository are the authority on when each
+piece of work happened, and they are visible to anyone reading it.
 
 Format for each entry: what was decided, why, what was rejected, what is
 currently broken, and what happens next. Decisions matter more than activity

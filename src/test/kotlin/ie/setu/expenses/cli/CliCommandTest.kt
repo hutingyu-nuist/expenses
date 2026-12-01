@@ -143,7 +143,7 @@ class CliCommandTest {
     fun `version prints the name and the version`() {
         val text = outputOf { VersionCommand().parse(emptyArray()) }
 
-        assertTrue(text.contains("expenses 0.1.0"))
+        assertTrue(text.contains("expenses 1.0.0"))
     }
 
     @Test
