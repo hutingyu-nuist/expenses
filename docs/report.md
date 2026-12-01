@@ -2,8 +2,9 @@
 
 ## Individual project report
 
-**Name:** Hu Tingyu　**Student number:** 202583930007
-**Repository:** https://github.com/hutingyu-nuist/expenses
+**Name:** Hu Tingyu\
+**Student number:** 202583930007\
+**Repository:** https://github.com/hutingyu-nuist/expenses\
 **Release:** tag `v1.0.0` — https://github.com/hutingyu-nuist/expenses/releases/tag/v1.0.0
 
 ---
