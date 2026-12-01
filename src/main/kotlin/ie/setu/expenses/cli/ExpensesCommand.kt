@@ -26,4 +26,4 @@ class VersionCommand : CliktCommand(name = "version") {
 }
 
 const val APP_NAME: String = "expenses"
-const val APP_VERSION: String = "0.1.0"
+const val APP_VERSION: String = "1.0.0"

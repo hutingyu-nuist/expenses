@@ -20,8 +20,8 @@ rule set.
 
 ## How the rules were chosen
 
-The default set is used with only two changes, both recorded in the
-configuration file with their reasons. Turning individual rules off is the
+The default set is used with one change, recorded in the configuration file
+with its reason. Turning individual rules off is the
 easiest way to make an analyser quiet and the hardest decision to defend, so
 the bar for doing it is a written argument, not a preference.
 

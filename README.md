@@ -4,7 +4,7 @@ A command-line expense tracker: record expenses against categories and read
 back monthly totals. Written in Kotlin, built with Gradle, and assessed as
 Assignment 1 of Software Development Tools.
 
-> **Status:** week 5 of the schedule. The domain, the persistence layer and the
+> **Status:** week 6 — submitted. The domain, the persistence layer and the
 > command set are implemented and covered by tests; the build, test and
 > analysis pipeline runs on every pull request. Week 5 is the test and analysis
 > milestone, and sections are marked *planned* only where that is still true.
@@ -45,7 +45,7 @@ Or a single runnable jar, which is the artefact used in the demonstration:
 
 ```bash
 ./gradlew fatJar
-java -jar build/libs/expenses-0.1.0-all.jar --help
+java -jar build/libs/expenses-1.0.0-all.jar --help
 ```
 
 ## Commands
@@ -171,8 +171,9 @@ agree.
 
 The repository follows [docs/branching-model.md](docs/branching-model.md):
 short-lived branches, a pull request each, `--no-ff` merges, and a commit
-history that reads as a narrative. Decisions and their reasons accumulate in
-[docs/project-record.md](docs/project-record.md) week by week.
+history that reads as a narrative. Decisions and their reasons are recorded in
+[docs/project-record.md](docs/project-record.md) in the order the work was
+done.
 
 ## Reflection: what the toolchain changed
 
