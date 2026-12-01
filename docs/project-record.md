@@ -88,6 +88,72 @@ dependency without buying a query I need" can be defended in the demonstration.
 
 ---
 
+## Week 4 — domain model, persistence and the command line
+
+**Decisions**
+
+- Domain: `Category` normalises its name on construction. "Eating Out",
+  "eating  out" and " eating out " become one category; without that, the
+  monthly report splits the user's spending between three categories and looks
+  broken.
+- Persistence: a single JSON document, not SQLite. A few hundred rows read once
+  per command do not need an engine, a schema to migrate, or a dependency to
+  explain.
+- Money never touches binary floating point, and neither does the report: the
+  share of a total is held in basis points and converted once, with `BigDecimal`
+  and half-up rounding.
+- `ExpenseBook` allocates identifiers, so two expenses cannot share one and a
+  deleted identifier is never reused.
+- Storage keeps its own record type instead of annotating the domain class.
+  A change to the file format then cannot quietly change the domain, and the
+  mapping is one place to review.
+- Saves go to a temporary file in the same directory and are then moved into
+  place, so a crash mid-write leaves the previous document intact.
+- `--data` is declared once in a base class, so every sub-command has the
+  override by construction instead of by remembering.
+- Four feature branches, one pull request each, merged with a merge commit:
+  `feat/expense-model`, `feat/persistence`, `feat/monthly-report`,
+  `feat/top-categories`, followed by `feat/cli-commands`.
+
+**Rejected**
+
+- Annotating the domain with `@Serializable`: fewer lines, but it couples the
+  model to the storage format and makes a format change a domain change.
+- Sorting every category in `report top`: the user asked for three numbers.
+- Squash merges: they would erase the branch from the history, and the brief
+  asks for branches that can be seen to have been merged.
+
+**What the toolchain caught**
+
+- `ReturnCount` in `Category.parse` (three returns). Rewritten as one `when`.
+- `UseCheckOrError` for a thrown `IllegalStateException`. Replaced with `check`,
+  which also enables the smart cast.
+- `TooManyFunctions` when `ExpenseBook` reached eleven. Rather than relax the
+  rule, the return type of `monthlyTotals()` became `NavigableMap` - the type
+  that actually offers an inclusive `subMap` - which removed the helper that
+  existed only to reach it.
+- `com.github.ajalt.clikt:clikt-testing` is not published for 5.2.1. The
+  command tests use `parse`, which parses and runs; the result is closer to what
+  the brief asks for than a parsing-only test would have been.
+
+No rule was suppressed to make any of this pass.
+
+**Verified**
+
+- 94 tests, 88% line coverage, detekt clean, `./gradlew build` green.
+- Every pull request ran the same pipeline before merge; the merge button is
+  disabled until `build` passes.
+- Manual run: `add`, `list`, `report --top`, and two failure cases that exit
+  with status 1 and an actionable message.
+
+**Open / next**
+
+- The coverage gate is at 80%. The uncovered lines are mostly command output.
+- Week 5 is the test and analysis milestone: raise coverage with tests that
+  assert behaviour worth asserting, and record any remaining suppression.
+
+---
+
 ## Template for later weeks
 
 ```markdown

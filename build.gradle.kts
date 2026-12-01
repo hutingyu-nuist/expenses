@@ -58,8 +58,9 @@ tasks.jacocoTestReport {
     }
 }
 
-// The coverage gate is wired into `check` but set to zero while the domain is
-// still being built. Raise `minimum` once the domain tests land (see docs/project-record.md).
+// The coverage gate is part of `check`, so a pull request that adds code without
+// tests fails the build rather than relying on anyone noticing the report.
+// 80% is a floor, not a target: the remaining lines are mostly command output.
 tasks.jacocoTestCoverageVerification {
     dependsOn(tasks.test)
     violationRules {
@@ -67,7 +68,7 @@ tasks.jacocoTestCoverageVerification {
             limit {
                 counter = "LINE"
                 value = "COVEREDRATIO"
-                minimum = "0.0".toBigDecimal()
+                minimum = "0.80".toBigDecimal()
             }
         }
     }
