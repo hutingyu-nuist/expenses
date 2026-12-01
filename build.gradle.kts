@@ -1,0 +1,117 @@
+import io.gitlab.arturbosch.detekt.Detekt
+
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.detekt)
+    application
+    jacoco
+}
+
+group = "ie.setu"
+version = "0.1.0"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation(libs.clikt)
+    implementation(libs.kotlinx.serialization.json)
+
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
+
+kotlin {
+    jvmToolchain(17)
+
+    compilerOptions {
+        // Every warning is a decision the author has not made yet.
+        allWarningsAsErrors.set(true)
+    }
+}
+
+application {
+    applicationName = "expenses"
+    mainClass.set("ie.setu.expenses.MainKt")
+}
+
+// Dependency locking: every resolved version is written to gradle.lockfile and
+// committed, so a clean clone resolves exactly the versions that were tested.
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+tasks.test {
+    useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(false)
+    }
+}
+
+// The coverage gate is wired into `check` but set to zero while the domain is
+// still being built. Raise `minimum` once the domain tests land (see docs/project-record.md).
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.test)
+    violationRules {
+        rule {
+            limit {
+                counter = "LINE"
+                value = "COVEREDRATIO"
+                minimum = "0.0".toBigDecimal()
+            }
+        }
+    }
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
+}
+
+detekt {
+    buildUponDefaultConfig = true
+    config.setFrom(files("config/detekt/detekt.yml"))
+}
+
+tasks.withType<Detekt>().configureEach {
+    jvmTarget = "17"
+    parallel = true
+    reports {
+        html.required.set(true)
+        sarif.required.set(true)
+        txt.required.set(true)
+    }
+}
+
+// A single runnable artefact, used for the live demonstration.
+tasks.register<Jar>("fatJar") {
+    group = "build"
+    description = "Builds one runnable jar containing the runtime dependencies."
+    archiveClassifier = "all"
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes["Main-Class"] = "ie.setu.expenses.MainKt"
+    }
+    from(sourceSets.main.get().output)
+    dependsOn(configurations.runtimeClasspath)
+    from({
+        configurations.runtimeClasspath.get()
+            .filter { it.name.endsWith(".jar") }
+            .map { zipTree(it) }
+    })
+    exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA", "META-INF/versions/**/module-info.class")
+}
+
+// `build` produces the artefact the demonstration runs, so the two can never drift apart.
+tasks.build {
+    dependsOn(tasks.named("fatJar"))
+}

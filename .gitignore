@@ -1,0 +1,31 @@
+# --- Gradle ---
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# --- IDE ---
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.vscode/
+
+# --- Kotlin ---
+.kotlin/
+
+# --- Local configuration and secrets ---
+local.properties
+*.env
+.env
+
+# --- Runtime data written by the application ---
+data/
+*.db
+*.db-journal
+*.log
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini

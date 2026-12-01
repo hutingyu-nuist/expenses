@@ -1,0 +1,18 @@
+# Detekt configuration.
+#
+# This file records only the decisions that differ from the default rule set;
+# `buildUponDefaultConfig = true` in build.gradle.kts means everything else is
+# the standard rule set at its default severity.
+#
+# Every entry below needs a reason in `docs/static-analysis.md`. A rule that is
+# turned off without a stated reason is a finding the assessor will ask about.
+
+build:
+  # Any unresolved finding fails the build, so a clean `./gradlew build` is
+  # itself the evidence that the analysis is clean at submission.
+  maxIssues: 0
+
+style:
+  MaxLineLength:
+    # 120 matches .editorconfig, so the formatter and the analyser agree.
+    maxLineLength: 120
