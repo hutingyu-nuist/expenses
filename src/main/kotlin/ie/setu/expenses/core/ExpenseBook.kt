@@ -2,6 +2,7 @@ package ie.setu.expenses.core
 
 import java.time.LocalDate
 import java.time.YearMonth
+import java.util.NavigableMap
 import java.util.SortedMap
 import java.util.TreeMap
 
@@ -72,12 +73,24 @@ class ExpenseBook(
      * query (`--from`/`--to`) without a full sort, which a plain map would
      * require on every report.
      */
-    fun monthlyTotals(): SortedMap<YearMonth, Money> {
+    fun monthlyTotals(): NavigableMap<YearMonth, Money> {
         val totals = TreeMap<YearMonth, Money>()
         for (expense in expenses) {
             val month = YearMonth.from(expense.date)
             totals[month] = (totals[month] ?: Money.ZERO) + expense.amount
         }
         return totals
+    }
+
+    /**
+     * Totals for the months in [from]..[to], inclusive.
+     *
+     * The TreeMap is what makes this a range lookup rather than a filter: the
+     * months are already ordered, so the sub-map is a boundary search, not a
+     * scan of every month ever recorded.
+     */
+    fun monthlyTotals(from: YearMonth, to: YearMonth): SortedMap<YearMonth, Money> {
+        require(!from.isAfter(to)) { "the range must start on or before it ends" }
+        return monthlyTotals().subMap(from, true, to, true)
     }
 }
