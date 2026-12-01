@@ -19,6 +19,13 @@ class JsonExpenseStoreTest {
     private fun store(): JsonExpenseStore = JsonExpenseStore(directory.resolve("expenses.json"))
 
     @Test
+    fun `the default location sits under the user home`() {
+        val expected = Path.of(System.getProperty("user.home"), ".expenses", "expenses.json")
+
+        assertEquals(expected, JsonExpenseStore.defaultFile())
+    }
+
+    @Test
     fun `loads an empty book when nothing has been saved`() {
         val loaded = store().load().getOrThrow()
 

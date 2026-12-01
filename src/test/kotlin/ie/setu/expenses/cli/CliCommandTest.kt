@@ -8,10 +8,13 @@ import ie.setu.expenses.core.ExpenseBook
 import ie.setu.expenses.core.Money
 import ie.setu.expenses.storage.JsonExpenseStore
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
+import java.io.ByteArrayOutputStream
+import java.io.PrintStream
 import java.nio.file.Files
 import java.nio.file.Path
 import java.time.LocalDate
@@ -134,5 +137,124 @@ class CliCommandTest {
         val failure = assertThrows<UsageError> { ListCommand().parse(args()) }
 
         assertTrue(failure.message.orEmpty().contains("cannot read"))
+    }
+
+    @Test
+    fun `version prints the name and the version`() {
+        val text = outputOf { VersionCommand().parse(emptyArray()) }
+
+        assertTrue(text.contains("expenses 0.1.0"))
+    }
+
+    @Test
+    fun `list prints the total of what it selected`() {
+        AddCommand().parse(args("1.50", "-c", "gym", "-d", "2026-12-01"))
+
+        val text = outputOf { ListCommand().parse(args()) }
+
+        assertTrue(text.contains("total 1.50"), text)
+    }
+
+    @Test
+    fun `list says so when nothing matches`() {
+        val text = outputOf { ListCommand().parse(args("--month", "2026-03")) }
+
+        assertTrue(text.contains("no expenses matched"), text)
+    }
+
+    @Test
+    fun `report on an empty book says there is nothing`() {
+        val text = outputOf { ReportCommand().parse(args()) }
+
+        assertTrue(text.contains("no expenses recorded"), text)
+    }
+
+    @Test
+    fun `report names the month when that month is empty`() {
+        val text = outputOf { ReportCommand().parse(args("--month", "2026-03")) }
+
+        assertTrue(text.contains("no expenses recorded in 2026-03"), text)
+    }
+
+    @Test
+    fun `report shows the breakdown with shares`() {
+        AddCommand().parse(args("3.00", "-c", "transport", "-d", "2026-12-01"))
+        AddCommand().parse(args("1.00", "-c", "gym", "-d", "2026-12-02"))
+
+        val text = outputOf { ReportCommand().parse(args("--month", "2026-12")) }
+
+        assertTrue(text.contains("total 4.00"), text)
+        assertTrue(text.contains("transport"), text)
+        assertTrue(text.contains("75.0%"), text)
+    }
+
+    @Test
+    fun `report with a top limit keeps only the largest categories`() {
+        AddCommand().parse(args("10.00", "-c", "transport", "-d", "2026-12-01"))
+        AddCommand().parse(args("1.00", "-c", "gym", "-d", "2026-12-02"))
+
+        val text = outputOf { ReportCommand().parse(args("--month", "2026-12", "--top", "1")) }
+
+        assertTrue(text.contains("transport"), text)
+        assertFalse(text.contains("gym"), text)
+    }
+
+    @Test
+    fun `report with only a start month runs to the latest month`() {
+        AddCommand().parse(args("1.00", "-c", "gym", "-d", "2026-11-15"))
+        AddCommand().parse(args("2.00", "-c", "gym", "-d", "2026-12-15"))
+
+        val text = outputOf { ReportCommand().parse(args("--from", "2026-12")) }
+
+        assertTrue(text.contains("2026-12"), text)
+        assertFalse(text.contains("2026-11"), text)
+    }
+
+    @Test
+    fun `report with only an end month starts from the earliest month`() {
+        AddCommand().parse(args("1.00", "-c", "gym", "-d", "2026-01-15"))
+        AddCommand().parse(args("2.00", "-c", "gym", "-d", "2026-12-15"))
+
+        val text = outputOf { ReportCommand().parse(args("--to", "2026-06")) }
+
+        assertTrue(text.contains("2026-01"), text)
+        assertFalse(text.contains("2026-12"), text)
+    }
+
+    @Test
+    fun `report says when a range contains no expenses`() {
+        AddCommand().parse(args("1.00", "-c", "gym", "-d", "2026-12-01"))
+
+        val text = outputOf { ReportCommand().parse(args("--from", "2027-01")) }
+
+        assertTrue(text.contains("no expenses between"), text)
+    }
+
+    @Test
+    fun `add warns when the category is a near miss for an existing one`() {
+        AddCommand().parse(args("1.00", "-c", "groceries"))
+
+        val warnings = errorOutputOf { AddCommand().parse(args("2.00", "-c", "grocery")) }
+
+        assertTrue(warnings.contains("closest existing category is 'groceries'"), warnings)
+    }
+
+    private fun outputOf(block: () -> Unit): String = capture(System.out, block) { System.setOut(it) }
+
+    private fun errorOutputOf(block: () -> Unit): String = capture(System.err, block) { System.setErr(it) }
+
+    private inline fun capture(
+        original: PrintStream,
+        block: () -> Unit,
+        install: (PrintStream) -> Unit,
+    ): String {
+        val buffer = ByteArrayOutputStream()
+        install(PrintStream(buffer, true, Charsets.UTF_8))
+        try {
+            block()
+        } finally {
+            install(original)
+        }
+        return buffer.toString(Charsets.UTF_8)
     }
 }

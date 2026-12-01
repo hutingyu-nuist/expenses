@@ -154,6 +154,53 @@ No rule was suppressed to make any of this pass.
 
 ---
 
+## Week 5 — tests, coverage and analysis
+
+**Decisions**
+
+- Coverage is measured on what can be tested meaningfully, not on every line.
+  `MainKt` is excluded, with the reason written next to the exclusion in
+  `build.gradle.kts`: its only statement hands the argument array to Clikt,
+  which calls `exitProcess` on a usage error, so a test that covered it would
+  have to terminate the test JVM. Everything it wires together is tested
+  directly.
+- Command tests capture `System.out` and `System.err` and assert on what the
+  user would read. Asserting on output is the only way to test that a report
+  says "no expenses matched" instead of printing an empty table.
+- The gate stays at 80% while actual coverage is 95%. The gap is deliberate: a
+  gate set at the current figure turns every refactor into a negotiation, and
+  the uncovered lines are branches that exist to be defensive.
+
+**Found by writing the tests**
+
+- The first version of `--from`/`--to` treated a single end as "that one month
+  only", so `--from 2026-11` reported November and nothing after it. The test
+  written for that branch failed, the behaviour was wrong, and the semantics
+  became "from that month onwards" and "up to that month". This is the case
+  that argues for tests as a design tool rather than as a receipt for work
+  already done.
+
+**What the toolchain caught**
+
+- `MaxLineLength` twice in the new test code. Both fixed by reformatting rather
+  than by raising the limit.
+- Still no suppressions: the only entry in `docs/static-analysis.md` remains
+  the line-length override that makes the formatter and the analyser agree.
+
+**Verified**
+
+- 106 tests, 95% line coverage, detekt clean, `./gradlew build` green.
+- The coverage report is a build task and the gate is part of `check`, so the
+  figures above cannot drift from the code without the build noticing.
+
+**Open / next**
+
+- Week 6: the report as PDF, a release tag, and the ten-minute demonstration.
+- The README's reflection section and the disclosure of assistance are still
+  owed and are the last pieces of the written submission.
+
+---
+
 ## Template for later weeks
 
 ```markdown

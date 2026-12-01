@@ -4,7 +4,7 @@ A command-line expense tracker: record expenses against categories and read
 back monthly totals. Written in Kotlin, built with Gradle, and assessed as
 Assignment 1 of Software Development Tools.
 
-> **Status:** week 4 of the schedule. The domain, the persistence layer and the
+> **Status:** week 5 of the schedule. The domain, the persistence layer and the
 > command set are implemented and covered by tests; the build, test and
 > analysis pipeline runs on every pull request. Week 5 is the test and analysis
 > milestone, and sections are marked *planned* only where that is still true.
@@ -129,9 +129,11 @@ or a working directory.
 
 The report is written to `build/reports/jacoco/test/html/index.html`.
 
-Current state: 94 tests across the domain, the storage layer and the command
-surface, at 88% line coverage. The coverage gate in `check` fails the build
+Current state: 106 tests across the domain, the storage layer and the command
+surface, at 95% line coverage. The coverage gate in `check` fails the build
 below 80%, so a change that adds code without tests cannot be merged quietly.
+`MainKt` is excluded from the measurement, and the exclusion carries its reason
+next to it in the build file rather than in a conversation.
 
 ## Static analysis
 
@@ -146,10 +148,11 @@ analysis is clean at submission. Suppressions are recorded with their reasons
 in [docs/static-analysis.md](docs/static-analysis.md); a suppression without a
 stated reason is treated as a defect.
 
-So far the analyser has raised three findings during development -
-`ReturnCount`, `UseCheckOrError` and `TooManyFunctions` - and all three were
-fixed in the code rather than silenced. The single recorded override is a line
-length of 120, chosen so that the formatter and the analyser agree.
+So far the analyser has raised five findings during development -
+`ReturnCount`, `UseCheckOrError`, `TooManyFunctions` and `MaxLineLength` twice -
+and all five were fixed in the code rather than silenced. The single recorded
+override is a line length of 120, chosen so that the formatter and the analyser
+agree.
 
 ## Dependency management
 
