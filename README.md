@@ -174,8 +174,60 @@ short-lived branches, a pull request each, `--no-ff` merges, and a commit
 history that reads as a narrative. Decisions and their reasons accumulate in
 [docs/project-record.md](docs/project-record.md) week by week.
 
+## Reflection: what the toolchain changed
+
+Before this assignment I thought a build tool was the thing that turned source
+code into a jar, and that tests were something to run at the end if there was
+time. Three things changed in how I work.
+
+The first is that "it builds on my machine" stopped being something I say. In
+week 3 the build was green twice locally and failed the first time it ran on
+GitHub. The cause was small: `gradlew` had been committed without the executable
+bit, because Git for Windows does not track that bit and `chmod +x` in a
+checkout therefore changes nothing. Only a different operating system exposed
+it. I fixed the mode in the index with `git update-index --chmod=+x`, and
+pinned the Gradle distribution by its published checksum so a substituted
+download fails instead of running. Since then I treat the pipeline as the
+definition of "it builds", not my laptop.
+
+The second is that the analyser became part of writing rather than a check at
+the end. Detekt stopped me five times, and each time I changed the code instead
+of the configuration. The most useful was `TooManyFunctions` on `ExpenseBook`:
+my first reaction was to raise the threshold, and the better answer was to see
+that the class was carrying a helper that existed only to reach an API, and to
+narrow the return type of `monthlyTotals()` to `NavigableMap` so the helper
+disappeared. That is a design change I would not have made on my own at that
+point in the work.
+
+The third is about what tests are for. I used to write tests to prove that code
+I had just written worked. In week 5, writing the tests for the report range,
+one of them failed: `--from 2026-11` reported November and stopped, because a
+single end of the range was treated as "that month only". The test was right
+and the code was wrong, and fixing it changed what the option means. A test
+that only confirmed what I had already decided would not have found it.
+
+What I would do differently: I would cut the first branch in week 2 rather than
+after the build baseline, because the workflow only became real when the first
+pull request had to pass a check before it could be merged. Before that, the
+branching model was a document rather than a constraint.
+
 ## Use of external material and assistance
 
-- *To be completed before submission.* Libraries used, documentation consulted
-  and assistance received (including generated code) are listed here with a
-  note on what was verified.
+- **Libraries**: Clikt 5.2.1 (command line parsing), kotlinx.serialization
+  1.13.0 (JSON), JUnit 6.1.3 (tests), detekt 1.23.8 (static analysis),
+  Gradle 9.9.3. All are cited here and version-pinned in
+  `gradle/libs.versions.toml`.
+- **Documentation consulted**: the Clikt guide (for the 5.x API, including that
+  `parse` runs the command and that the testing module is not published for
+  this version), the Gradle dependency-locking and wrapper documentation, the
+  detekt rule documentation, and the GitHub rulesets documentation.
+- **AI assistance**: an AI assistant was used throughout the assignment. It
+  drafted the Gradle configuration, the domain types, the command classes and
+  most of the tests, and drafted the first versions of this README and the
+  project record. My part was the direction and the decisions: I chose the
+  domain and the scope, made the choices recorded in `docs/project-record.md`
+  (JSON rather than SQLite, a default data file with a `--data` override,
+  deleting by identifier), followed each change as it was made and redirected
+  it where I disagreed, and ran the build, the tests and the analysis after
+  each change and read the output. Everything submitted has been run on this
+  machine, and the demonstration will show it being run again.
