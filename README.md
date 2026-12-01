@@ -4,10 +4,10 @@ A command-line expense tracker: record expenses against categories and read
 back monthly totals. Written in Kotlin, built with Gradle, and assessed as
 Assignment 1 of Software Development Tools.
 
-> **Status:** week 3 of the schedule. The build, test and analysis baseline is
-> in place and green. The domain model and the command set are the week 4
-> increment; sections marked *planned* are not implemented yet and say so
-> rather than describing an intention as a fact.
+> **Status:** week 4 of the schedule. The domain, the persistence layer and the
+> command set are implemented and covered by tests; the build, test and
+> analysis pipeline runs on every pull request. Week 5 is the test and analysis
+> milestone, and sections are marked *planned* only where that is still true.
 
 ## Requirements
 
@@ -50,20 +50,45 @@ java -jar build/libs/expenses-0.1.0-all.jar --help
 
 ## Commands
 
-| Command   | Purpose                                   | Status     |
-| --------- | ----------------------------------------- | ---------- |
-| `version` | Print the application version             | implemented |
-| `add`     | Record an expense                         | planned (week 4) |
-| `list`    | List recorded expenses                    | planned (week 4) |
-| `report`  | Monthly totals and per-category breakdown | planned (week 5) |
+| Command               | Purpose                                                   |
+| --------------------- | --------------------------------------------------------- |
+| `add <amount>`        | Record an expense; `-c` category, `-d` date, `-n` note      |
+| `list`                | List expenses; `-m` month, `-c` category                    |
+| `report`              | Monthly totals; `-m` month, `--from`/`--to` range, `-t N`   |
+| `delete <id>`         | Remove an expense by identifier                            |
+| `version`             | Print the application version                              |
+
+Every command that touches data accepts `--data PATH`, which overrides the
+default `~/.expenses/expenses.json`. That is what the tests and a demonstration
+use, so neither has to touch the real book.
+
+Examples:
+
+```bash
+expenses add 12.34 -c Groceries -d 2026-12-01 -n "weekly shop"
+expenses list --month 2026-12
+expenses report --month 2026-12 --top 3
+expenses delete 2
+```
+
+A failure exits with status 1 and one sentence, for example:
+
+```
+Error: 'abc' is not an amount; expected a value such as 12.34
+```
+
+`add` also warns when the category typed is a near miss for one already in use,
+using the trie described below. It warns rather than refuses: creating the new
+category is the user's decision.
 
 ## Project structure
 
 ```
 src/main/kotlin/ie/setu/expenses/
   Main.kt              entry point; wires the sub-commands to the root command
-  cli/                 command-line surface
-  core/                domain types and rules (no I/O)
+  cli/                 command line: parsing, validation, output
+  core/                domain types and rules; no I/O
+  storage/             JSON persistence and the mapping to and from the file
 src/test/kotlin/       tests mirroring the package structure
 gradle/libs.versions.toml  every dependency version, in one place
 gradle.lockfile            every resolved transitive version, pinned
@@ -73,12 +98,27 @@ docs/                      branching model, project record, analysis policy
 
 ## Architecture
 
-*Planned (week 4).* The intended shape, to be confirmed when the domain is
-built: a `core` package of types with no dependencies on the command line or
-the filesystem, a `storage` package that implements a narrow repository
-interface over a JSON file, and a `cli` package that translates between
-arguments and domain calls. The rule that keeps it testable is that `core`
-never imports anything from `cli` or `storage`.
+Three packages, with one rule between them: `core` imports nothing from `cli`
+or `storage`. That is what lets the domain be tested without a terminal, a file
+or a working directory.
+
+- `core` holds `Money` (minor units, never floating point), `Category`
+  (normalised on construction), `Expense` (immutable, validated), `ExpenseBook`
+  (identifier allocation and aggregation), `MonthlyReport` and `TopCategories`.
+- `storage` holds `JsonExpenseStore` and its own record types. The domain is
+  not annotated for serialisation: the file holds minor units and ISO dates,
+  the domain holds `Money` and `LocalDate`, and the mapping between them is the
+  one place to review when the format changes.
+- `cli` translates arguments into domain calls and domain results into output.
+  `DataCommand` declares `--data` once for all of them.
+
+### Where the data structures earn their place
+
+| Structure    | Used for                          | Without it                                        |
+| ------------ | --------------------------------- | ------------------------------------------------- |
+| Trie         | category completion and correction | a scan of every category per keystroke           |
+| `TreeMap`    | monthly totals and range queries   | a full sort of every month on every report        |
+| Min-heap     | `report --top N`                   | a full ranking to show three numbers              |
 
 ## Testing
 
@@ -89,9 +129,9 @@ never imports anything from `cli` or `storage`.
 
 The report is written to `build/reports/jacoco/test/html/index.html`.
 
-Current state: 27 tests, covering the `Money` value type — parsing, rejection
-of imprecise input, exact addition, formatting and overflow. Coverage of the
-command-line surface is the week 5 increment.
+Current state: 94 tests across the domain, the storage layer and the command
+surface, at 88% line coverage. The coverage gate in `check` fails the build
+below 80%, so a change that adds code without tests cannot be merged quietly.
 
 ## Static analysis
 
@@ -105,6 +145,11 @@ Reports: `build/reports/detekt/detekt.html`.
 analysis is clean at submission. Suppressions are recorded with their reasons
 in [docs/static-analysis.md](docs/static-analysis.md); a suppression without a
 stated reason is treated as a defect.
+
+So far the analyser has raised three findings during development -
+`ReturnCount`, `UseCheckOrError` and `TooManyFunctions` - and all three were
+fixed in the code rather than silenced. The single recorded override is a line
+length of 120, chosen so that the formatter and the analyser agree.
 
 ## Dependency management
 
