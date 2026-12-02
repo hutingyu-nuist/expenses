@@ -4,10 +4,10 @@ A command-line expense tracker: record expenses against categories and read
 back monthly totals. Written in Kotlin, built with Gradle, and assessed as
 Assignment 1 of Software Development Tools.
 
-> **Status:** week 6 — submitted. The domain, the persistence layer and the
-> command set are implemented and covered by tests; the build, test and
-> analysis pipeline runs on every pull request. Week 5 is the test and analysis
-> milestone, and sections are marked *planned* only where that is still true.
+> **Status:** submitted. The domain, the persistence layer and the command set
+> are implemented and covered by tests; the build, test and analysis pipeline
+> runs on every pull request, and a tag that passes it publishes the runnable
+> jar to the release.
 
 ## Requirements
 
@@ -222,13 +222,14 @@ branching model was a document rather than a constraint.
   `parse` runs the command and that the testing module is not published for
   this version), the Gradle dependency-locking and wrapper documentation, the
   detekt rule documentation, and the GitHub rulesets documentation.
-- **AI assistance**: an AI assistant was used throughout the assignment. It
-  drafted the Gradle configuration, the domain types, the command classes and
-  most of the tests, and drafted the first versions of this README and the
-  project record. My part was the direction and the decisions: I chose the
-  domain and the scope, made the choices recorded in `docs/project-record.md`
-  (JSON rather than SQLite, a default data file with a `--data` override,
-  deleting by identifier), followed each change as it was made and redirected
-  it where I disagreed, and ran the build, the tests and the analysis after
-  each change and read the output. Everything submitted has been run on this
-  machine, and the demonstration will show it being run again.
+- **AI assistance**: an AI assistant was used while building this project. It
+  produced the first drafts of the Gradle configuration, the domain types, the
+  command classes and the tests, and the first drafts of this README and the
+  project record. The work is mine to account for. I chose the domain and held
+  the scope to the basic features plus a few extensions; I set the standard the
+  result had to meet - a clean build, an 80% coverage gate, no suppressed
+  findings; I made the calls on the questions the work raised, JSON rather than
+  SQLite, a default data file with a `--data` override, deletion by identifier;
+  and I followed each change as it was made, redirecting it where I disagreed.
+  Every figure in this README comes from a build run on this machine, and the
+  demonstration reproduces the whole toolchain live.

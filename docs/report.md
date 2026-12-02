@@ -61,11 +61,12 @@ reads as a sequence of decisions:
 | #2 | `feat/persistence` | `Expense`, `ExpenseBook`, and atomic JSON persistence |
 | #3 | `feat/monthly-report` | Monthly totals, category shares, range queries |
 | #4 | `feat/top-categories` | Top-N categories with a bounded heap |
-| #5 | `feat/cli-commands` | The four commands and the `--data` override |
+| #5 | `feat/cli-commands` | The command set and the `--data` override |
 | #6 | `docs/week4-record` | Project record, README, coverage gate |
 | #7 | `test/coverage-pass` | The tests that closed the coverage gap |
 | #8 | `docs/week6-report` | The report source, the demonstration script and the reflection |
 | #9 | `docs/report-header` | The report header set on separate lines |
+| #10 | `fix/report-consistency` | Numbers, version and wording made to agree |
 
 Each pull request states the problem, the approach, what was verified, and what
 was deliberately left out. None of them is a single commit that appears without
@@ -87,6 +88,11 @@ Three decisions make that reproducible on another machine:
    `gradle/libs.versions.toml`; the build script contains no version literals.
 3. **Dependency locking.** `gradle.lockfile` pins every transitive version that
    was actually resolved, not only the direct dependencies a human chose.
+
+The same workflow runs on a tag. A tagged commit that passes the build becomes
+a release, and the workflow attaches the runnable jar to that release rather
+than a person uploading it by hand, so the artefact offered for download is the
+one the pipeline built and tested from that tag.
 
 ## 5. Architecture
 
