@@ -112,7 +112,7 @@ threshold; the better fix was to narrow the return type of `monthlyTotals()` to
 
 Open the repository on GitHub: the network graph and the pull request list.
 
-Say: "Six pull requests, each merged with a merge commit, so the branches are
+Say: "Ten pull requests, each merged with a merge commit, so the branches are
 visible in the history rather than squashed away. `main` is protected: a direct
 push is refused, and the `build` check must pass before the merge button
 unlocks."
@@ -126,13 +126,18 @@ cd /tmp/demo-clone && git commit --allow-empty -m "probe" && git push origin mai
 Expected: `GH013: Repository rule violations found` - "Changes must be made
 through a pull request."
 
+If asked who pushed: the pushes authenticate as `woshijinli3`, a second account
+of mine that is a collaborator on the repository; every commit is authored by
+`hutingyu-nuist`.
+
 ## 9:00 — The record (30 s)
 
 Open `docs/project-record.md`.
 
-Say: "The record was written as the work happened, week by week, with the
-decisions and the reasons for them - not reconstructed at the end. The branching
-model in `docs/branching-model.md` was written before the first branch was cut."
+Say: "The record follows the stages of the work in the order they were carried
+out, with the decisions and the reasons for them; the commit timestamps are the
+authority on when each piece happened. The branching model in
+`docs/branching-model.md` was written before the first branch was cut."
 
 ---
 
