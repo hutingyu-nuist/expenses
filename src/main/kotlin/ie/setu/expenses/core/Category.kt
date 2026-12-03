@@ -33,6 +33,11 @@ value class Category private constructor(val name: String) : Comparable<Category
                 normalised.isEmpty() ->
                     Result.failure(IllegalArgumentException("a category name must not be empty"))
 
+                normalised.none { it.isLetter() } ->
+                    Result.failure(
+                        IllegalArgumentException("'$normalised' must contain at least one letter"),
+                    )
+
                 normalised.length > MAX_LENGTH ->
                     Result.failure(
                         IllegalArgumentException("'$normalised' is longer than $MAX_LENGTH characters"),

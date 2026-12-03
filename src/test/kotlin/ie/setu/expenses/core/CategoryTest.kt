@@ -31,6 +31,11 @@ class CategoryTest {
     }
 
     @Test
+    fun `rejects a name with no letters`() {
+        assertEquals(true, Category.parse("123").isFailure)
+    }
+
+    @Test
     fun `rejects names longer than the limit`() {
         val tooLong = "a".repeat(Category.MAX_LENGTH + 1)
 
