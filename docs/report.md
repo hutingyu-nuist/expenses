@@ -120,7 +120,7 @@ syllabus mentions them:
 
 ## 6. Testing and coverage
 
-The suite has 106 tests at 95% line coverage. The coverage report is a build
+The suite has 107 tests at 95% line coverage. The coverage report is a build
 task, and a verification rule inside `check` fails the build below 80%, so a
 change that adds code without tests cannot be merged quietly.
 

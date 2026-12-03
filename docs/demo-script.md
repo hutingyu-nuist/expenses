@@ -79,7 +79,7 @@ Clean up the data file: `rm -f $D`.
 start build/reports/jacoco/test/html/index.html
 ```
 
-Say: "106 tests. 95% line coverage. The coverage gate is part of `check` and
+Say: "107 tests. 95% line coverage. The coverage gate is part of `check` and
 sits at 80%, so a change that adds code without tests fails the build. `MainKt`
 is excluded, and the reason is written next to the exclusion: covering it would
 mean terminating the test JVM."
