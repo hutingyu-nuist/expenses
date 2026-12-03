@@ -129,7 +129,7 @@ or a working directory.
 
 The report is written to `build/reports/jacoco/test/html/index.html`.
 
-Current state: 106 tests across the domain, the storage layer and the command
+Current state: 107 tests across the domain, the storage layer and the command
 surface, at 95% line coverage. The coverage gate in `check` fails the build
 below 80%, so a change that adds code without tests cannot be merged quietly.
 `MainKt` is excluded from the measurement, and the exclusion carries its reason
