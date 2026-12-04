@@ -53,7 +53,10 @@ developer and one deliverable.
 
 Branches are merged with `--no-ff`, so each one is visible in the history as a
 branch that was merged rather than a set of commits that appeared. The history
-reads as a sequence of decisions:
+reads as a sequence of decisions. The table below lists the pull requests that
+changed the deliverable. The pull requests that only correct the numbers in
+this document come after it and are visible in the repository graph, which is
+the authority on how many there are:
 
 | Pull request | Branch | What it added |
 | --- | --- | --- |
@@ -70,6 +73,7 @@ reads as a sequence of decisions:
 | #11 | `docs/final-polish` | Report, demonstration and disclosure brought into line |
 | #12 | `feat/category-letter-rule` | A category name must contain a letter |
 | #13 | `docs/test-count` | The test count after the letter rule |
+| #14 | `docs/final-counts` | Table, demonstration count, release notes and week 6 entry |
 
 Each pull request states the problem, the approach, what was verified, and what
 was deliberately left out. None of them is a single commit that appears without
