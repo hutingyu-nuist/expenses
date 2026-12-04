@@ -112,8 +112,8 @@ threshold; the better fix was to narrow the return type of `monthlyTotals()` to
 
 Open the repository on GitHub: the network graph and the pull request list.
 
-Say: "Thirteen pull requests, each merged with a merge commit, so the branches are
-visible in the history rather than squashed away. `main` is protected: a direct
+Say: "Every change came through a pull request, each merged with a merge commit,
+so the branches are visible in the history rather than squashed away. `main` is protected: a direct
 push is refused, and the `build` check must pass before the merge button
 unlocks."
 

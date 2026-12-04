@@ -232,4 +232,5 @@ Gradle, detekt and GitHub documentation; and an AI assistant that drafted code
 and documentation under my direction, with the decisions recorded in
 `docs/project-record.md` and every result in this report produced by running
 the build on this machine. The letter rule in `Category.parse` and its test
-were written by me without assistance.
+were written without assistance, and are offered as an example of what I can
+write and test unaided rather than as the boundary of what is mine.
