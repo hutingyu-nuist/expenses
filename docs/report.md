@@ -67,6 +67,9 @@ reads as a sequence of decisions:
 | #8 | `docs/week6-report` | The report source, the demonstration script and the reflection |
 | #9 | `docs/report-header` | The report header set on separate lines |
 | #10 | `fix/report-consistency` | Numbers, version and wording made to agree |
+| #11 | `docs/final-polish` | Report, demonstration and disclosure brought into line |
+| #12 | `feat/category-letter-rule` | A category name must contain a letter |
+| #13 | `docs/test-count` | The test count after the letter rule |
 
 Each pull request states the problem, the approach, what was verified, and what
 was deliberately left out. None of them is a single commit that appears without

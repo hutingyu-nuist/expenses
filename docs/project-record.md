@@ -203,6 +203,34 @@ No rule was suppressed to make any of this pass.
 
 ---
 
+## Week 6 — submission
+
+**Decisions**
+
+- The submission is the PDF, the repository URL and the tag `v1.0.0`. The tag
+  points at the merge commit of the last pull request, and the release carries
+  the jar the pipeline built from that tag rather than one uploaded by hand.
+- One rule was written by hand rather than drafted: a category name must
+  contain at least one letter, so `123` and `!!!` are refused instead of
+  sitting in the report forever. It has a test, and the build shows it passing.
+- The report, the demonstration and this record were read back against the
+  repository. Where a number had drifted, the number was corrected rather than
+  the sentence softened.
+
+**What the re-read found**
+
+- The report's pull request table said seven, then nine, then ten as the work
+  continued; it now lists all thirteen.
+- Three documents said 106 tests after the letter rule had made it 107.
+- The release notes on GitHub said 106 while the repository said 107.
+
+**Open / next**
+
+- Nothing outstanding for Assignment 1. The demonstration script is the
+  remaining rehearsal.
+
+---
+
 ## Template for later weeks
 
 ```markdown
