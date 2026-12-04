@@ -233,7 +233,9 @@ branching model was a document rather than a constraint.
   and I followed each change as it was made, redirecting it where I disagreed.
   Every figure in this README comes from a build run on this machine, and the
   demonstration reproduces the whole toolchain live.
-- **Written by me without assistance**: the letter rule in `Category.parse`
-  (a category name must contain at least one letter) and the test that covers
-  it. It is a small change, and it is the one piece of the code I can point at
-  and say I wrote without asking anyone.
+- **Where the assistant stopped**: the letter rule in `Category.parse` (a
+  category name must contain at least one letter) and its test were written by
+  me unaided. It is a small change, and I mention it as a concrete example of
+  what I can write and test on my own rather than as a boundary; the rest of
+  the code I can walk through line by line, which is what the demonstration is
+  for.
